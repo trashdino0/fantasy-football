@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.env
+data/*.parquet
+data/*.csv
+!data/.gitkeep
+.streamlit/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+Thumbs.db
