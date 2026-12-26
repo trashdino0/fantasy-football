@@ -44,7 +44,6 @@ def optimize_lineup(
             idx = roster.index[roster["position"] == pos].tolist()
             if idx:
                 prob += pulp.lpSum(x[i] for i in idx) <= cap
-        # exact slots that are not flex must be fillable if talent exists
         prob.solve(pulp.PULP_CBC_CMD(msg=False))
         if pulp.LpStatus[prob.status] == "Optimal":
             out = roster.copy()

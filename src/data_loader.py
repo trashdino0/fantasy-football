@@ -32,9 +32,7 @@ def load_universe(
                 team_suffix = ""
                 if not my.empty:
                     try:
-                        from .espn_client import list_teams
-
-                        options = list_teams(league)
+                        options = espn_client.list_teams(league)
                         if team_index is not None and 0 <= int(team_index) < len(
                             options
                         ):

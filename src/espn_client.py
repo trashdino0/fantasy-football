@@ -24,9 +24,12 @@ def connect_league(league_id, year, s2=None, swid=None):
 
 
 def _player_row(p, status="ROSTER"):
-    get = lambda *names, default=None: next(
-        (getattr(p, n, None) for n in names if getattr(p, n, None) is not None), default
-    )
+    def get(*names, default=None):
+        return next(
+            (getattr(p, n, None) for n in names if getattr(p, n, None) is not None),
+            default,
+        )
+
     return {
         "name": get("name", default="Unknown"),
         "position": get("position", "pos", default="WR"),
@@ -93,11 +96,8 @@ def list_teams(league) -> list[dict]:
 
 
 def league_to_free_agents(league, size=150) -> pd.DataFrame:
-    fa = (
-        getattr(league, "free_agents", lambda *a, **k: [])("QB", "RB", "WR", "TE", size)
-        if hasattr(league, "free_agents")
-        else []
-    )
+    free_agents = getattr(league, "free_agents", lambda *a, **k: [])
+    fa = free_agents("QB", "RB", "WR", "TE", size)
     rows = [_player_row(p, status="FA") for p in fa]
     df = pd.DataFrame(rows)
     if df.empty:
